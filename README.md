@@ -133,22 +133,54 @@ If CSV fee is incorrect:
 
 ---
 
-#### Duplicate Handling Decision
+## Duplicate Handling Decision
 
-Definition:
+### Definition of a Duplicate
 
-A duplicate means another row already exists in the database with the same order_id.
+A duplicate is any CSV row whose `order_id` already exists in the `orders` table.
 
-Chosen Strategy:
+Since `order_id` is the primary key and uniquely identifies an order, the application treats any repeated `order_id` as a duplicate record.
 
-* Skip duplicate row
-* Count duplicate
-* Continue importing remaining rows
+### Chosen Strategy
 
-Reason:
+During CSV import:
 
-order_id is the primary key and uniquely identifies an order. Importing duplicates could overwrite or corrupt existing business records.
+1. Check whether the `order_id` already exists in the database.
+2. If it exists:
 
+   * Skip the row.
+   * Increment the duplicate counter.
+   * Continue processing the remaining rows.
+3. If it does not exist:
+
+   * Import the order normally.
+
+### Reasoning
+
+I chose a "skip and continue" strategy because an order represents a business transaction and should remain immutable once recorded.
+
+Automatically updating or overwriting an existing order from a CSV file could accidentally modify historical sales data and inventory records.
+
+By skipping duplicate orders and continuing the import process, the application preserves data integrity while ensuring that valid rows are still imported successfully.
+
+### Example
+
+If the database already contains:
+
+Order ID: ORD2001
+
+and the CSV contains:
+
+ORD2001,blinkit,BSC-RAZOR001,...
+
+the row is treated as a duplicate, skipped, and reported in the import summary.
+
+Result:
+
+* Imported Rows: X
+* Duplicates: 1
+* Import Continues Successfully
+  
 ---
 
 ## Stock Movement Logic
