@@ -19,20 +19,20 @@ namespace RetailPulse.Forms
             InitializeComponent();
 
             cmbPlatform.Items.AddRange(
-    [
-        "blinkit",
-        "zepto",
-        "shopify",
-        "instamart",
-        "bbNow"
-    ]);
+            [
+                "blinkit",
+                "zepto",
+                "shopify",
+                "instamart",
+                "bbNow"
+            ]);
 
             cmbStatus.Items.AddRange(
             [
                 "pending",
-        "processing",
-        "delivered",
-        "cancelled"
+                "processing",
+                "delivered",
+                "cancelled"
             ]);
 
 
@@ -59,7 +59,7 @@ namespace RetailPulse.Forms
             return flags;
         }
 
-     
+
         private void btnAdd_Click(
     object sender,
     EventArgs e)
@@ -194,9 +194,9 @@ namespace RetailPulse.Forms
                     "outward"))
                 {
                     _movementRepo.AddOutwardMovement(
-    order.OrderId,
-    order.SKU,
-    order.Quantity);
+                        order.OrderId,
+                        order.SKU,
+                        order.Quantity);
 
                     _productRepo.DeductStock(
                         order.SKU,
@@ -218,9 +218,9 @@ namespace RetailPulse.Forms
                     "return"))
                 {
                     _movementRepo.AddReturnMovement(
-    order.OrderId,
-    order.SKU,
-    order.Quantity);
+                        order.OrderId,
+                        order.SKU,
+                        order.Quantity);
 
                     _productRepo.RestoreStock(
                         order.SKU,

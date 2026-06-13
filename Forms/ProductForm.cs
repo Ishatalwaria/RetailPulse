@@ -153,27 +153,7 @@ namespace RetailPulse.Forms
                 MessageBox.Show(ex.Message);
             }
         }
-        //private void btnUpdate_Click(object sender, EventArgs e)
-        //{
-        //    Product product = new Product
-        //    {
-        //        SKU = txtSku.Text,
-        //        Name = txtName.Text,
-        //        Category = txtCategory.Text,
-        //        MRP = decimal.Parse(txtMrp.Text),
-        //        CostPrice = decimal.Parse(txtCostPrice.Text),
-        //        StockQuantity = int.Parse(txtStockQty.Text),
-        //        ReorderLevel = int.Parse(txtReorderLevel.Text),
-        //        IsActive = chkActive.Checked
-        //    };
-
-        //    _repo.UpdateProduct(product);
-
-        //    LoadProducts();
-        //    ClearFields();
-
-        //    MessageBox.Show("Updated Successfully");
-        //}
+        
         private void btnDelete_Click(object sender, EventArgs e)
         {
             _repo.DeleteProduct(txtSku.Text);

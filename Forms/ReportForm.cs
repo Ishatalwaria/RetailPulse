@@ -26,12 +26,12 @@ namespace RetailPulse.Forms
     EventArgs e)
         {
             string sql = @"
-SELECT
-    platform,
-    COUNT(*) AS total_orders
-FROM orders
-GROUP BY platform
-ORDER BY total_orders DESC";
+            SELECT
+            platform,
+            COUNT(*) AS total_orders
+            FROM orders
+            GROUP BY platform
+            ORDER BY total_orders DESC";
 
             dgvReport.DataSource =
                 _repo.ExecuteQuery(sql);
@@ -42,21 +42,13 @@ ORDER BY total_orders DESC";
     EventArgs e)
         {
             string sql = @"
-SELECT
-    sku,
-
-    SUM(
-        (unit_price * quantity)
-        - discount_amount
-    ) AS net_revenue
-
-FROM orders
-
-GROUP BY sku
-
-ORDER BY net_revenue DESC
-
-LIMIT 5";
+            SELECT
+            sku,
+            SUM((unit_price * quantity) - discount_amount) AS net_revenue
+            FROM orders
+            GROUP BY sku
+            ORDER BY net_revenue DESC
+            LIMIT 5";
 
             dgvReport.DataSource =
                 _repo.ExecuteQuery(sql);
@@ -67,18 +59,18 @@ LIMIT 5";
     EventArgs e)
         {
             string sql = @"
-SELECT
-    sku,
-    name,
-    stock_quantity,
-    reorder_level
+             SELECT
+             sku,
+             name,
+             stock_quantity,
+             reorder_level
 
-FROM products
+             FROM products
 
-WHERE stock_quantity
-<= reorder_level
+             WHERE stock_quantity
+             <= reorder_level
 
-ORDER BY stock_quantity";
+             ORDER BY stock_quantity";
 
             dgvReport.DataSource =
                 _repo.ExecuteQuery(sql);
@@ -89,8 +81,8 @@ ORDER BY stock_quantity";
     EventArgs e)
         {
             string sql = @"
-SELECT *
-FROM get_reconciliation_summary(@date)";
+            SELECT *
+            FROM get_reconciliation_summary(@date)";
 
             dgvReport.DataSource =
                 _repo.ExecuteQuery(
